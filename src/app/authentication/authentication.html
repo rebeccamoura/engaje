@@ -1,0 +1,26 @@
+<div class="container">
+    <img src="/home.svg" alt="Imagem inicial">
+    <div class="authentication-wrapper">
+        <h1>Engaje</h1>
+        <p>Seja bem-vindo</p>
+
+        <form>
+            <input
+                type="text"
+                class="input-text" placeholder="Login">
+            <input
+                type="password" class="input-text" placeholder="Senha">
+            @if(isSignUp) {
+                <input
+                type="email"
+                class="input-text" placeholder="Seu melhor e-mail">
+            }
+            <button class="auth-button" type="submit">
+                {{  isSignUp ? "Cadastrar" : "Entrar"}}
+            </button>
+            <button type="button" (click)="toggleForm()" class="form-toggle">
+                {{  isSignUp ? "Já tenho uma conta" : "Criar uma conta"}}
+            </button>
+        </form>
+    </div>
+</div>

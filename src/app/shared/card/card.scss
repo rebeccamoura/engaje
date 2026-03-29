@@ -1,0 +1,51 @@
+.card {
+    background-color: #EFEFEF;
+    width: 250px;
+    text-align: center;
+    border-radius: 10px;
+
+    h1 {
+        font-size: 20px;
+        margin: 0;
+        padding-top: 16px;
+    }
+
+    .value {
+        margin: 0;
+    }
+
+    .description {
+        padding: 0 6px;
+        margin: 0;
+        display: grid;
+        align-items: center;
+        height: 70px;
+        
+        span {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    button {
+        width: 100%;
+        background-color: #EFEFEF;
+        color: #097BC7;
+        border: 2px solid #EFEFEF;
+        border-radius: 0 0 10px 10px;
+        padding: 10px;
+        font-weight: bold;
+        font-size: 16px;
+
+        &:hover {
+            background-color: #097BC7;
+            border: 2px solid #097BC7;
+            color: #EFEFEF;
+            transition: all .2s linear;
+            cursor: pointer;
+        }
+    }
+}

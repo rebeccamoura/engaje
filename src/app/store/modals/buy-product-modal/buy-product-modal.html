@@ -1,0 +1,11 @@
+<div class="modal">
+    <h1>Comprar produto</h1>
+    <h2>{{ product.title }}</h2>
+    <p class="value">{{ product.value | currency: "BRL" }}</p>
+    <p>{{ product.description }}</p>
+
+    <div class="actions">
+        <button mat-dialog-close class="cancel-btn" type="button">Cancelar</button>
+        <button class="confirm-btn" type="button">Comprar produto</button>
+    </div>
+</div>

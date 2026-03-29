@@ -1,0 +1,12 @@
+<div class="modal">
+    <h1>Criar novo produto</h1>
+    <form [formGroup]="newProductForm" class="create-product-form">
+        <input type="text" class="input" formControlName="title" placeholder="Nome do produto">
+        <textarea placeholder="Descrição do produto" formControlName="description"></textarea>
+        <input type="number" formControlName="value" placeholder="Valor do produto">
+        <div class="actions">
+            <button class="cancel-btn" mat-dialog-close type="button">Cancelar</button>
+            <button class="confirm-btn" (click)="createProduct()" type="submit">Vender produto</button>
+        </div>
+    </form>
+</div>

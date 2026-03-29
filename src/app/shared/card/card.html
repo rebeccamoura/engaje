@@ -1,0 +1,8 @@
+<div class="card">
+    <h1>{{ missionOrProduct().title }}</h1>
+    <p class="value">{{ missionOrProduct().value | currency: 'BRL' }}</p>
+    <p class="description">
+        <span>{{ missionOrProduct().description }}</span>
+    </p>
+    <button (click)="clickConfirmButton()" type="button">{{ isMission() ? "Completar missão" : "Comprar produto" }}</button>
+</div>

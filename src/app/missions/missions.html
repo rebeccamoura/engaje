@@ -1,0 +1,17 @@
+<app-navbar></app-navbar>
+<div class="new-mission-wrapper">´
+    <button (click)="openCreateMissionModal()" type="button">Nova missão</button>
+</div>
+<div class="missions">
+    @for (mission of missions; track $index) {
+        <app-card
+            [missionOrProduct]="mission"
+            [isMission]="true"
+            (clickedConfirmButton)="openCompleteMissionModal($event)"
+        ></app-card>
+    } @empty {
+        <p class="no-missions">Nenhuma missão disponível no momento ;(
+            <span>Volte mais tarde para jogar🎮</span>
+        </p>
+    }
+</div>

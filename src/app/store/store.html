@@ -1,0 +1,17 @@
+<app-navbar></app-navbar>
+<div class="new-product-wrapper">
+    <button (click)="openCreateProductModal()" type="button">Novo produto</button>
+</div>
+<div class="products">
+    @for (product of products; track $index) {
+        <app-card
+            [missionOrProduct]="product"
+            [isMission]="false"
+            (clickedConfirmButton)="openBuyProductModal($event)"
+        ></app-card>
+    } @empty {
+        <p class="no-products">Os mercadores estão viajando...
+            <span>Volte logo para ver as novidades!🛍️</span>
+        </p>
+    }
+</div>

@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Navbar } from '../shared/navbar/navbar';
 import { Card } from '../shared/card/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { CreateMissionModal } from './modals/create-mission-modal/create-mission-modal';
 import { IMission } from './interfaces/IMission';
 import { CompleteMissionModal } from './modals/complete-mission-modal/complete-mission-modal';
+import { MissionsService } from './services/missions';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-missions',
@@ -13,45 +15,39 @@ import { CompleteMissionModal } from './modals/complete-mission-modal/complete-m
   styleUrl: './missions.scss',
 })
 export class Missions {
-	public missions: IMission[] = [
-		{
-			id: 1,
-			title: "Missão um",
-			description: "Descrição um",
-			value: 50
-		},
-		{
-			id: 2,
-			title: "Missão dois",
-			description: "Descrição dois",
-			value: 25
-		},
-		{
-			id: 3,
-			title: "Missão três",
-			description: "Descrição três",
-			value: 50
-		},
-		{
-			id: 4,
-			title: "Missão quatro",
-			description: "Descrição quatro",
-			value: 25
-		}
-	];
+	private _missionsService = inject(MissionsService);
+	private _missions = signal<IMission[] | null>([]);
+	public missions = this._missions.asReadonly();
+	private _destroyRef = inject(DestroyRef)
 
-	//public missions: IMission[] = []
+	constructor( private _matDialog: MatDialog ) {
+		this.getMissions();
+	}
 
-	constructor( private matDialog: MatDialog ) {}
+	public getMissions(): void {
+		this._missionsService.getMissions()
+		.pipe(takeUntilDestroyed(this._destroyRef))
+		.subscribe((missions) => {
+			this._missions.set(missions);
+		})
+	}
 
 	public openCreateMissionModal() {
-		this.matDialog.open(CreateMissionModal, {
+		const dialogRef = this._matDialog.open(CreateMissionModal, {
 			disableClose: true
+		})
+
+		dialogRef.afterClosed()
+		.pipe(takeUntilDestroyed(this._destroyRef))
+		.subscribe((hasNewMission) => {
+			if (hasNewMission) {
+				this.getMissions();
+			}
 		})
 	}
 
 	public openCompleteMissionModal(mission: IMission) {
-		this.matDialog.open(CompleteMissionModal, {
+		this._matDialog.open(CompleteMissionModal, {
 			disableClose: true,
 			data: mission
 		})

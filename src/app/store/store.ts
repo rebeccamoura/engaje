@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Navbar } from '../shared/navbar/navbar';
 import { MatDialog } from '@angular/material/dialog';
 import { IProduct } from './interfaces/IProduct';
 import { Card } from '../shared/card/card';
 import { BuyProductModal } from './modals/buy-product-modal/buy-product-modal';
 import { CreateProductModal } from './modals/create-product-modal/create-product-modal';
+import { StoreService } from './services/store';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-store',
@@ -13,40 +15,34 @@ import { CreateProductModal } from './modals/create-product-modal/create-product
   styleUrl: './store.scss',
 })
 export class Store {
-	public products: IProduct[] = [
-		{
-			id: 1,
-			title: "Produto um",
-			description: "Descrição um",
-			value: 50
-		},
-		{
-			id: 2,
-			title: "Produto dois",
-			description: "Descrição dois",
-			value: 25
-		},
-		{
-			id: 3,
-			title: "Produto três",
-			description: "Descrição três",
-			value: 50
-		},
-		{
-			id: 4,
-			title: "Produto quatro",
-			description: "Descrição quatro",
-			value: 25
-		}
-	];
-
-	//public products: IProduct[] = []
+	private _products = signal<IProduct[]>([]);
+	public products = this._products.asReadonly();
+	private _storeService = inject(StoreService);
+	private _destroyRef = inject(DestroyRef);
 	
-	constructor( private _matDialog: MatDialog ) {}
+	constructor( private _matDialog: MatDialog ) {
+		this.getProducts();
+	}
+
+	public getProducts(): void {
+		this._storeService.getProducts()
+		.pipe(takeUntilDestroyed(this._destroyRef))
+		.subscribe((products) => {
+			this._products.set(products);
+		});
+	}
 
 	public openCreateProductModal(): void {
-		this._matDialog.open(CreateProductModal, {
+		const dialogRef = this._matDialog.open(CreateProductModal, {
 			disableClose: true
+		})
+
+		dialogRef.afterClosed()
+		.pipe(takeUntilDestroyed(this._destroyRef))
+		.subscribe((hasNewProduct) => {
+			if (hasNewProduct) {
+				this.getProducts();
+			}
 		})
 	}
 

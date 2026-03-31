@@ -3,7 +3,7 @@
     <button (click)="openCreateProductModal()" type="button">Novo produto</button>
 </div>
 <div class="products">
-    @for (product of products; track $index) {
+    @for (product of products(); track $index) {
         <app-card
             [missionOrProduct]="product"
             [isMission]="false"

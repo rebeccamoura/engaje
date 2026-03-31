@@ -3,7 +3,7 @@
     <button (click)="openCreateMissionModal()" type="button">Nova missão</button>
 </div>
 <div class="missions">
-    @for (mission of missions; track $index) {
+    @for (mission of missions(); track $index) {
         <app-card
             [missionOrProduct]="mission"
             [isMission]="true"

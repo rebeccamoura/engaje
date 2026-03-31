@@ -25,7 +25,7 @@ export class Store {
 	}
 
 	public getProducts(): void {
-		this._storeService.getProducts()
+		this._storeService.getProducts(false)
 		.pipe(takeUntilDestroyed(this._destroyRef))
 		.subscribe((products) => {
 			this._products.set(products);

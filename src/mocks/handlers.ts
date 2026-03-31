@@ -138,7 +138,9 @@ export const handlers = [
         return HttpResponse.json(newMission, { status: 201 });
     }),
 
-    http.get('/api/products', () => {
+    http.get('/api/products', ({ request }) => {
+        const url = new URL(request.url)
+        console.log("url:", url.searchParams.get("is_achieved"))
         return HttpResponse.json(getStoredProducts());
     }),
 

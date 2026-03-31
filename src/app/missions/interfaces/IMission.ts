@@ -3,4 +3,5 @@ export interface IMission {
     title: string;
     description: string;
     value: number;
+    isAchieved: boolean;
 }

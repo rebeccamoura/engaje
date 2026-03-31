@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { Authentication } from './authentication/authentication';
+import { Profile } from './profile/profile';
+// import { Authentication } from './authentication/authentication';
 
 export const routes: Routes = [
     // {
@@ -18,5 +19,9 @@ export const routes: Routes = [
     {
         path: "loja",
         loadChildren: () => import("./store/store.routes").then(routes => routes.routes)
+    },
+    {
+        path: "profile",
+        component: Profile
     }
 ];

@@ -24,7 +24,9 @@ export class CreateProductModal {
 	}
 
 	public createProduct(): void {
-		this._storeService.createProduct(this.newProductForm.value)
+		const newProduct = this.newProductForm.value;
+		newProduct["isAchieved"] = false;
+		this._storeService.createProduct(newProduct)
 		.pipe(takeUntilDestroyed(this._destroyRef))
 		.subscribe({
 			next: (newProduct) => {
